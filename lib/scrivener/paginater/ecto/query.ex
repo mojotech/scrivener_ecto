@@ -73,7 +73,9 @@ defimpl Scrivener.Paginater, for: Ecto.Query do
   end
 
   defp aggregate(query, repo, options) do
-    repo.aggregate(query, :count, options)
+    query
+    |> exclude(:select)
+    |> repo.aggregate(:count, options)
   end
 
   defp total_pages(0, _), do: 1
