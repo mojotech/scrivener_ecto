@@ -14,6 +14,16 @@ defmodule Scrivener.Ecto.TestCase do
   end
 end
 
+defmodule Scrivener.TestCase do
+  use ExUnit.CaseTemplate
+
+  using opts do
+    quote do
+      use ExUnit.Case, unquote(opts)
+    end
+  end
+end
+
 Scrivener.Ecto.Repo.start_link()
 Ecto.Adapters.SQL.Sandbox.mode(Scrivener.Ecto.Repo, :manual)
 

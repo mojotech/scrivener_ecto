@@ -38,7 +38,6 @@ defmodule Scrivener.Ecto.Mixfile do
 
   defp deps do
     [
-      {:scrivener, "~> 2.4"},
       {:ecto, "~> 3.12"},
       {:ecto_sql, "~> 3.12", only: :test},
       {:dialyxir, "~> 1.0", only: :dev},
