@@ -13,6 +13,11 @@ defimpl Scrivener.Paginater, for: Ecto.Query do
         caller: caller,
         options: options
       }) do
+    entries_task =
+      Task.async(fn ->
+        entries(query, repo, page_number, page_size, options)
+      end)
+
     total_entries =
       options
       |> Keyword.put_new(:caller, caller)
@@ -26,20 +31,25 @@ defimpl Scrivener.Paginater, for: Ecto.Query do
     page_number =
       if allow_overflow_page_number, do: page_number, else: min(total_pages, page_number)
 
+    entries =
+      if page_number > total_pages do
+        Task.shutdown(entries_task)
+
+        []
+      else
+        Task.await(entries_task, :infinity)
+      end
+
     %Page{
       page_size: page_size,
       page_number: page_number,
-      entries: entries(query, repo, page_number, total_pages, page_size, options),
+      entries: entries,
       total_entries: total_entries,
       total_pages: total_pages
     }
   end
 
-  defp entries(_query, _repo, page_number, total_pages, _page_size, _options)
-       when page_number > total_pages,
-       do: []
-
-  defp entries(query, repo, page_number, _total_pages, page_size, options) do
+  defp entries(query, repo, page_number, page_size, options) do
     offset = Keyword.get_lazy(options, :offset, fn -> page_size * (page_number - 1) end)
 
     query
