@@ -1,0 +1,30 @@
+# Sends mix.lock to GitHub's dependency graph: GitHub does not parse Elixir lockfiles,
+# so without this Dependabot never raises alerts for Hex packages.
+name: Mix dependency submission
+
+# GitHub keeps the last submitted snapshot, so only a lockfile change needs a new one.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "**/mix.lock"
+      - .github/workflows/mix-dependency-submission.yml
+  workflow_dispatch:
+
+# The dependency submission API needs write access to the repository contents.
+permissions:
+  contents: write
+
+concurrency:
+  group: mix-dependency-submission
+  cancel-in-progress: true
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: erlef/mix-dependency-submission@v1
