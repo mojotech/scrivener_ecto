@@ -12,35 +12,23 @@ on:
 jobs:
   test:
     name: mix test (Elixir ${{matrix.elixir}} | OTP ${{matrix.otp}})
-    runs-on: ubuntu-20.04
+    runs-on: ubuntu-24.04
 
     strategy:
       fail-fast: false
       matrix:
         include:
-          - elixir: 1.14.x
-            otp: 23.x
-          - elixir: 1.14.x
-            otp: 24.x
-          - elixir: 1.14.x
-            otp: 25.x
-          - elixir: 1.15.x
-            otp: 24.x
-          - elixir: 1.15.x
-            otp: 25.x
           - elixir: 1.15.x
             otp: 26.x
           - elixir: 1.16.x
-            otp: 24.x
-          - elixir: 1.16.x
-            otp: 25.x
-          - elixir: 1.16.x
             otp: 26.x
           - elixir: 1.17.x
-            otp: 25.x
-          - elixir: 1.17.x
-            otp: 26.x
-          - elixir: 1.17.x
+            otp: 27.x
+          - elixir: 1.18.x
+            otp: 27.x
+          - elixir: 1.19.x
+            otp: 27.x
+          - elixir: 1.20.x
             otp: 27.x
 
     services:
@@ -57,7 +45,6 @@ jobs:
 
     env:
       MIX_ENV: test
-      ImageOS: ubuntu20 # run on ubuntu-20.04 (which supports Erlang/OTP 20-25)
 
     steps:
       - uses: actions/checkout@v4

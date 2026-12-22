@@ -32,9 +32,8 @@ defmodule Scrivener.Ecto.Mixfile do
       {:ecto, "~> 3.12"},
       {:ecto_sql, "~> 3.12", only: :test},
       {:dialyxir, "~> 1.0", only: :dev},
-      {:earmark, ">= 0.0.0", only: :dev},
       {:ex_doc, "~> 0.23", only: :dev},
-      {:postgrex, "~> 0.19.1", only: :test}
+      {:postgrex, "~> 0.22", only: :test}
     ]
   end
 
